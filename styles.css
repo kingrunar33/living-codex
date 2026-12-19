@@ -53,3 +53,35 @@ select{width:100%;display:block;margin-top:7px;padding:11px 12px;font:inherit;fo
 .moment-node:last-child .record{border-bottom:0}
 @media(max-width:660px){.journey-origin{min-height:280px;padding:28px 18px}.journey-origin h2{font-size:30px}.journey-hero{padding:22px 16px;min-height:224px}.journey-emblem{font-size:140px;right:-15px}.journey-below{grid-template-columns:1fr;gap:12px}.journey-map{padding:15px 12px}.journey-switch{align-items:flex-start}.journey-switch-items button{max-width:145px}.trail-step{width:105px}.trail-scroll{padding-top:21px}.checkpoint-detail{flex-wrap:wrap}.checkpoint-detail>div:first-child{min-width:100%}.journey-stats{gap:16px}.journey-stats strong{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.meter>div{transition:none}}
+
+/* Signature discovery/Forge/Beyond. User content remains entirely player-supplied. */
+button:disabled{opacity:.48;cursor:not-allowed;filter:none}
+.awakening-hero,.character-hero,.beyond-hero{position:relative;display:flex;gap:28px;align-items:center;border:1px solid #526979;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 14% 45%,#40566e 0%,#233644 36%,#1b2933 62%,#14212a 100%);padding:30px;min-height:210px}
+.awakening-hero>div:last-child,.character-hero>div:last-child{position:relative;z-index:1;min-width:0;flex:1}
+.awakening-hero h2,.character-hero h2,.beyond-hero h2{font-size:clamp(29px,4.6vw,42px);overflow-wrap:anywhere}
+.awakening-hero p,.character-hero p,.beyond-hero p{margin-top:9px;color:#d0dce3;overflow-wrap:anywhere}.scene-label{color:#e2c99f!important;letter-spacing:.12em;font-size:11px;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+.awakening-orb,.character-crest,.beyond-orbit{flex-shrink:0;width:112px;height:112px;border:1px solid #b5c5dd;border-radius:50%;display:grid;place-items:center;font-size:66px;color:#e4bf83;background:radial-gradient(circle,#5b586b,#263d4d 70%);box-shadow:0 0 0 9px #a5b2ce20,0 0 0 20px #a5b2ce0b,0 0 45px #a6b8fb25;position:relative;margin:12px}
+.awakening-orb:after,.character-crest:after,.beyond-orbit:after{content:"";width:142px;height:142px;border:1px dashed #b5c5dd5e;position:absolute;border-radius:50%}
+.awakening-steps{display:flex;gap:12px;margin:20px 0;justify-content:center;flex-wrap:wrap}
+.awakening-steps span{display:flex;align-items:center;gap:7px;color:#adbac5;font-size:13px;padding:5px}
+.awakening-steps b{display:grid;place-items:center;width:29px;height:29px;border:1px solid #657781;color:#bdcbd1;background:#1a2a33;border-radius:50%;font-size:12px}
+.awakening-steps .current{color:#e4bf83;font-weight:700}.awakening-steps .current b{color:#202325;background:#e4bf83;border-color:#e4bf83;box-shadow:0 0 16px #e4bf8344}.awakening-steps .past b{border-color:#91ab9b;color:#b6d3bc}
+.discovery-panel{max-width:700px;margin:16px auto}
+.discovery-panel form{margin-top:8px}.discovery-proposals{margin-top:25px}.discovery-proposals>p{margin-top:7px}
+.proposal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:16px}
+.proposal{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:235px;gap:10px;padding:16px;border:1px solid #526375;border-radius:15px;background:radial-gradient(ellipse at 20% 10%,#40566b 0%,#223342 48%,#1b2b37 100%);overflow-wrap:anywhere;color:#e7edf2}
+.proposal:hover,.proposal.selected{border-color:#e4bf83;box-shadow:0 0 0 2px #e4bf8333 inset}.proposal-mark{font-size:31px;color:#e4bf83}.proposal strong{font-size:19px;line-height:1.25}.proposal>span:not(.proposal-mark){font-size:13px;font-weight:400;color:#cbd5dc;max-height:11em;overflow:auto}.proposal small{margin-top:auto;color:#d3bd98}
+.skip-row{text-align:center;margin-top:20px}.character-hero{background:radial-gradient(ellipse at 14% 45%,#4a545e 0%,#2f3845 34%,#202b35 65%,#14212a 100%)}
+.character-hero h3{color:#e9cfa2;font-size:20px;overflow-wrap:anywhere;margin-top:4px}
+.character-crest span{display:grid;place-items:center;font-size:62px}
+.beyond-hero{display:block;background:radial-gradient(ellipse at 85% 15%,#514669 0%,#2c3d57 35%,#1b2b39 70%);min-height:230px}
+.beyond-core{display:flex;align-items:center;gap:24px;min-width:0}.beyond-core>div:last-child{min-width:0}
+.beyond-orbit{background:radial-gradient(circle,#665a82,#293b53 70%);color:#f0d6a3;box-shadow:0 0 0 9px #b8acd920,0 0 35px #bca0ef5d}
+.form-path{display:grid;gap:14px;margin-top:18px;border-left:2px solid #576781;padding-left:14px;margin-left:10px}
+.form-card{border:1px solid #4a5c70;border-radius:12px;padding:14px;background:radial-gradient(ellipse at top right,#36455f,#192a36 65%);position:relative}
+.form-card:before{content:"";position:absolute;left:-22px;top:27px;width:11px;height:11px;border:2px solid #8299ae;background:#253543;border-radius:50%}
+.form-card.form-active{border-color:#e4bf83;box-shadow:0 0 16px #e4bf831a}.form-card.form-active:before{background:#e4bf83;border-color:#e4bf83}
+.form-symbol{font-size:28px;color:#e4bf83}.form-state{font-size:11px;border:1px solid #687b8b;color:#d4dce3;border-radius:999px;padding:4px 8px}
+.form-card h3{font-size:19px;margin:8px 0;overflow-wrap:anywhere}.form-card p{color:#cbd7e1;margin:7px 0}.form-card .actions{margin-top:13px}.form-card .meter{margin-bottom:4px}
+.form-requirements{padding-left:0;list-style:none;font-size:13px;color:#c0cdd4;overflow-wrap:anywhere}.form-requirements li{padding:4px 0}
+@media(max-width:660px){.awakening-hero,.character-hero{padding:24px 16px;gap:18px;flex-direction:column;align-items:center;text-align:center}.awakening-orb,.character-crest,.beyond-orbit{width:85px;height:85px;font-size:48px;margin:8px}.awakening-orb:after,.character-crest:after,.beyond-orbit:after{width:109px;height:109px}.awakening-steps{justify-content:space-between;gap:0}.awakening-steps span{font-size:11px;gap:4px}.awakening-steps b{width:24px;height:24px}.proposal-grid{grid-template-columns:1fr;gap:10px}.proposal{min-height:0;padding:15px}.proposal>span:not(.proposal-mark){max-height:none}.character-hero .actions{justify-content:center}.beyond-hero{padding:20px 15px}.beyond-core{gap:13px;flex-direction:column;text-align:center}.beyond-hero .actions{justify-content:center}.form-path{margin-left:4px}}
