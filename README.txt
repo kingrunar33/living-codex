@@ -1,21 +1,19 @@
-THE LIVING CODEX — v0.1
-A local-first real-life RPG prototype. No dependencies, paid service, or ChatGPT required.
+THE LIVING CODEX — v0.2 UNIVERSAL SHELL
 
-QUICK START (computer)
-Extract the ZIP and open index.html in a modern desktop browser. If the browser blocks local file storage, use a local server instead. Local file storage behavior varies by browser. Export a backup before changing how you open the app.
+A blank, local-first, reusable RPG and knowledge framework. There are no seed campaigns, archetypes, territories, quests, record types or rewards. The player supplies these.
 
-LOCAL SERVER (optional; requires Python 3)
-Open a terminal in this extracted folder and run: python -m http.server 8000
-Open http://localhost:8000 in your browser. Stop server with Ctrl+C. Offline installation works only on supported secure origins (HTTPS or localhost).
+HOW TO RUN
+Serve this directory with any static HTTPS host or a local Python server (python -m http.server 8000). Open index.html from the served URL. The manifest and service worker support installable/offline use on supported browsers; actual iPhone offline testing remains required.
 
-PUBLISH / INSTALL ON IPHONE
-1. Create a GitHub repository, upload the contents of this folder (index.html should be at the root), and keep private backup JSON files out of the repository.
-2. In Settings > Pages, select Deploy from a branch, choose main and /(root), then save. GitHub Pages availability depends on account/repository settings. An alternative static HTTPS host also works.
-3. Open the published HTTPS URL in iPhone Safari, choose Share > Add to Home Screen, turn on Open as Web App if offered, and Add.
-4. Open the app online once to allow offline assets to cache. Export backups periodically from Settings. Browser and installed app may have separate storage. Restore a backup to transfer progress; no automatic sync.
+STRUCTURE
+index.html: app shell.
+styles.css: neutral presentation layer.
+core.js: versioned data engine independent from UI; validation and operations.
+app.js: UI, local storage and backups.
+sw.js: app asset caching, versioned per release.
 
-FEATURES
-Six interactive territories, character profile, custom quests, repeat/undo, XP and levels, attribute ranks, achievement milestones, journal, local storage, JSON export/restore. XP thresholds: 250 per character level, 100 per attribute rank. All XP comes from completed quests and is attributed to the selected territory. These game scores do not measure human ability.
+DATA
+The v0.2 key (living-codex-shell-v2) is intentionally isolated from the v0.1 key (living-codex-v1). Original Genesis data is never migrated, altered or deleted by this version; export it via Settings if available in the same browser. The new format has an optional custom profile, quest ledger and free-form Codex records (custom type, tags, and links to existing records). Experience is optional and user-defined per quest. There are no default attributes or leveling thresholds. The discovery layer derives recurring types, tags and suggested links from the player's actual records; connections require player approval. This is deterministic local pattern matching, not AI learning. Version 2 backups are validated before restoration. Data and backups are unencrypted and live solely on the device. No AI, cloud service, or authentication is connected.
 
-LIMITS
-Prototype, not an App Store package, hosted service, multiplayer game, or AI companion. Browser local storage is not encrypted and can be cleared; backups are also unencrypted. No external requests except the app's own assets when hosted. The territory interface is a menu-based world, not a navigable 3D environment. Starting title and XP values are provisional. For future releases change the service worker cache version when assets change.
+NEXT
+Test the blank flow, usability, responsive layout, offline PWA installation and backup restoration before merging. Future work: user-defined field schemas, archetype generation through a consent-based AI integration, theme/expansion templates, authentication and backend, MCP tools. Do not upload private backups to this public repository.
