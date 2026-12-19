@@ -1,12 +1,15 @@
-THE LIVING CODEX — v0.3 JOURNEY EXPERIENCE (development)
+THE LIVING CODEX — v0.4 AWAKENING (development)
 
-A player-created real-life journey tracker. Begin one or many custom journeys; define personal checkpoints; select them on an interactive path, reach or reopen them, and visualize progress. Record moments on the journey timeline, or create quests linked to a journey. The Codex still accepts custom types, tags and links, and derives suggestions from recorded data. All content is supplied by the player. No starter goals, archetypes, categories, stories or private inputs are bundled.
+A personal-first digital RPG shell with one core character and player-created forms. No preloaded names, identities, archetypes, journeys, quests, tags or rewards. This branch includes the Journey Experience foundation from v0.3.
 
-DATA
-Version 3 uses local storage key living-codex-journey-v3. If a version 2 shell is present and no version 3 save exists, the app validates and copies prior profile, quests and Codex entries; these start unlinked. The original shell and Genesis saves remain untouched and can be exported if present. Version 2 backups can also be imported into version 3. Backups and local storage are unencrypted. No AI, accounts, cloud synchronization or server is connected.
+AWAKENING
+First use opens an optional guided discovery flow (identity, influences, signature). Player-provided interests, abilities, values, aspirations and imagery are used to compose local candidate titles and lore. Candidates are deterministic, not AI-generated or guaranteed globally unique; the player can edit them or create a signature from scratch. Saving personal information and recording experience never changes the signature automatically. Only adopting a proposal changes it. Previous signatures are retained in history. A structured AI prompt can be reviewed and manually copied; nothing is sent to any service. Paste a conforming JSON response to preview imported proposals without automatic adoption. The future AI service should return structured suggestions only, and must not mutate the player record without approval.
 
-RUN
-Serve this directory via a static HTTPS host or local server (python -m http.server 8000). Open the served URL in a modern browser. Test the responsive interface, home-screen installation and offline behavior before deploying. core.js contains the reusable data engine; app.js contains UI; styles.css contains neutral map visual design; sw.js caches app assets. Run core regression tests using node --test tests/core.test.js.
+FORGE & BEYOND
+The core character has a signature archetype, profile and persistent lifetime XP. The Beyond permits player-authored potential forms with optional prerequisites linked to existing quests. When all required quests are complete, a form becomes available; transformation is voluntary and never awards duplicate XP. Undoing a required quest returns an unavailable active form to core. Removing a quest linked to a form is blocked until the form is removed. No preloaded forms exist. Journey and Codex retain structured player-created content.
 
-MILESTONE PROGRESS
-Completion ratio is based solely on the player's created checkpoints. Checkpoints can be reached or reopened. XP is optional on quests and is based only on completion. No human ability claims, punitive streaks or coerced reward mechanics. No automatic advice or generated archetypes.
+DATA & PRIVACY
+Version 4 uses living-codex-awakening-v4. If no v4 save exists, a valid v3 journey or v2 shell save is copied into v4 without modifying the original. Genesis v1 stays separate. v2/v3 exports can be imported; older local saves can be exported from Settings if present. Data is stored on this device; backups are unencrypted. There is no external AI service, auth, cloud sync, shared database or secret API key. Do not upload private player backups to the public repository.
+
+TEST
+Serve the app on a static HTTPS host or local server (python -m http.server 8000). Run node --test tests/core.test.js. Verify first-use flow, proposal selection/editing and rejection, signature history, quest prerequisites, mobile layout, service worker and backups before live deployment.
