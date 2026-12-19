@@ -1,19 +1,15 @@
-THE LIVING CODEX — v0.2 UNIVERSAL SHELL
+THE LIVING CODEX — v0.4 AWAKENING (development)
 
-A blank, local-first, reusable RPG and knowledge framework. There are no seed campaigns, archetypes, territories, quests, record types or rewards. The player supplies these.
+A personal-first digital RPG shell with one core character and player-created forms. No preloaded names, identities, archetypes, journeys, quests, tags or rewards. This branch includes the Journey Experience foundation from v0.3.
 
-HOW TO RUN
-Serve this directory with any static HTTPS host or a local Python server (python -m http.server 8000). Open index.html from the served URL. The manifest and service worker support installable/offline use on supported browsers; actual iPhone offline testing remains required.
+AWAKENING
+First use opens an optional guided discovery flow (identity, influences, signature). Player-provided interests, abilities, values, aspirations and imagery are used to compose local candidate titles and lore. Candidates are deterministic, not AI-generated or guaranteed globally unique; the player can edit them or create a signature from scratch. Saving personal information and recording experience never changes the signature automatically. Only adopting a proposal changes it. Previous signatures are retained in history. A structured AI prompt can be reviewed and manually copied; nothing is sent to any service. Paste a conforming JSON response to preview imported proposals without automatic adoption. The future AI service should return structured suggestions only, and must not mutate the player record without approval.
 
-STRUCTURE
-index.html: app shell.
-styles.css: neutral presentation layer.
-core.js: versioned data engine independent from UI; validation and operations.
-app.js: UI, local storage and backups.
-sw.js: app asset caching, versioned per release.
+FORGE & BEYOND
+The core character has a signature archetype, profile and persistent lifetime XP. The Beyond permits player-authored potential forms with optional prerequisites linked to existing quests. When all required quests are complete, a form becomes available; transformation is voluntary and never awards duplicate XP. Undoing a required quest returns an unavailable active form to core. Removing a quest linked to a form is blocked until the form is removed. No preloaded forms exist. Journey and Codex retain structured player-created content.
 
-DATA
-The v0.2 key (living-codex-shell-v2) is intentionally isolated from the v0.1 key (living-codex-v1). Original Genesis data is never migrated, altered or deleted by this version; export it via Settings if available in the same browser. The new format has an optional custom profile, quest ledger and free-form Codex records (custom type, tags, and links to existing records). Experience is optional and user-defined per quest. There are no default attributes or leveling thresholds. The discovery layer derives recurring types, tags and suggested links from the player's actual records; connections require player approval. This is deterministic local pattern matching, not AI learning. Version 2 backups are validated before restoration. Data and backups are unencrypted and live solely on the device. No AI, cloud service, or authentication is connected.
+DATA & PRIVACY
+Version 4 uses living-codex-awakening-v4. If no v4 save exists, a valid v3 journey or v2 shell save is copied into v4 without modifying the original. Genesis v1 stays separate. v2/v3 exports can be imported; older local saves can be exported from Settings if present. Data is stored on this device; backups are unencrypted. There is no external AI service, auth, cloud sync, shared database or secret API key. Do not upload private player backups to the public repository.
 
-NEXT
-Test the blank flow, usability, responsive layout, offline PWA installation and backup restoration before merging. Future work: user-defined field schemas, archetype generation through a consent-based AI integration, theme/expansion templates, authentication and backend, MCP tools. Do not upload private backups to this public repository.
+TEST
+Serve the app on a static HTTPS host or local server (python -m http.server 8000). Run node --test tests/core.test.js. Verify first-use flow, proposal selection/editing and rejection, signature history, quest prerequisites, mobile layout, service worker and backups before live deployment.
