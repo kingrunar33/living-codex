@@ -11,7 +11,7 @@ function createCore(){
  const tags=v=>{if(!Array.isArray(v)||v.length>30)throw new Error("Invalid tags");return [...new Set(v.map(x=>required(x,60)))];};
  const array=(v,max)=>{if(!Array.isArray(v)||v.length>max)throw new Error("Invalid record list");return v;};
  function empty(){return {version:VERSION,profile:profile({name:"",archetype:"",identity:""}),quests:[],entries:[],journeys:[],forms:[],activeFormId:null,archetypeHistory:[]};}
- function profile(v){return {name:clean(v.name,80),archetype:clean(v.archetype,120),identity:clean(v.identity,3000),interests:clean(v.interests??"",500),skills:clean(v.skills??"",500),values:clean(v.values??"",500),aspiration:clean(v.aspiration??"",1000),symbols:clean(v.symbols??"",500),signatureLore:clean(v.signatureLore??"",3000),awakened:v.awakened===true};}
+ function profile(v){return {name:clean(v.name,80),archetype:clean(v.archetype,120),identity:clean(v.identity,3000),roles:clean(v.roles??"",500),checkupIndex:Number.isInteger(v.checkupIndex)?Math.max(0,Math.min(8,v.checkupIndex)):0,interests:clean(v.interests??"",500),skills:clean(v.skills??"",500),values:clean(v.values??"",500),aspiration:clean(v.aspiration??"",1000),symbols:clean(v.symbols??"",500),signatureLore:clean(v.signatureLore??"",3000),awakened:v.awakened===true};}
  function quest(v){return {id:required(v.id,100),title:required(v.title,160),objective:clean(v.objective,2000),xp:amount(v.xp),journeyId:v.journeyId==null?null:required(v.journeyId,100),createdAt:date(v.createdAt),completedAt:v.completedAt===null?null:date(v.completedAt)};}
  function entry(v){return {id:required(v.id,100),title:required(v.title,160),kind:clean(v.kind,80),body:clean(v.body,15000),tags:tags(v.tags),journeyId:v.journeyId==null?null:required(v.journeyId,100),links:[...new Set(array(v.links,100).map(x=>required(x,100)))],createdAt:date(v.createdAt)};}
  function milestone(v){return {id:required(v.id,100),title:required(v.title,160),note:clean(v.note,2000),createdAt:date(v.createdAt),completedAt:v.completedAt===null?null:date(v.completedAt)};}
@@ -72,8 +72,8 @@ function createCore(){
  const short=v=>String(v||"").trim().split(/\s+/).slice(0,5).join(" ").slice(0,48).replace(/[.!?]+$/,"");
  const capital=v=>v? v.slice(0,1).toUpperCase()+v.slice(1):"";
  function suggestArchetypes(s,{round=0,includeHistory=false}={}){
-  const p=s.profile,interests=phrases(p.interests),skills=phrases(p.skills),values=phrases(p.values),symbols=phrases(p.symbols);
-  const learned=includeHistory?learn(s).tags.map(x=>x.label):[], pool=[...interests,...skills,...values,...symbols,...learned].map(short).filter(Boolean);
+  const p=s.profile,roles=phrases(p.roles),interests=phrases(p.interests),skills=phrases(p.skills),values=phrases(p.values),symbols=phrases(p.symbols);
+  const learned=includeHistory?learn(s).tags.map(x=>x.label):[], pool=[...interests,...skills,...roles,...values,...symbols,...learned].map(short).filter(Boolean);
   const unique=[...new Map(pool.map(x=>[x.toLocaleLowerCase(),x])).values()];
   if(!unique.length)return [];
   const r=Math.max(0,Math.trunc(Number(round)||0)),pick=(offset)=>unique[(r+offset)%unique.length], endings=["Weaver","Wanderer","Architect","Forger","Seeker","Chronicler","Keeper","Explorer"];
@@ -93,7 +93,7 @@ function createCore(){
  function skipAwakening(s){return validate({...s,profile:{...s.profile,awakened:true}});}
  function proposalRequest(s,includeHistory=false){
   const p=s.profile;
-  return {version:1,goal:"Suggest three distinct, original signature archetypes. Use only player-provided context; don't infer private traits, guarantee global uniqueness, or apply changes. Return title, short lore, and grounded influences. The player may edit, combine or reject every suggestion.",profile:{name:p.name,identity:p.identity,interests:p.interests,skills:p.skills,values:p.values,aspiration:p.aspiration,symbols:p.symbols,currentArchetype:p.archetype},recordThemes:includeHistory?learn(s).tags.slice(0,12).map(x=>x.label):[],responseFormat:'Return JSON only: {"proposals":[{"title":"original title","lore":"brief lore","influences":["player input"]}]}'};
+  return {version:1,goal:"Suggest three distinct, original signature archetypes. Use only player-provided context; don't infer private traits, guarantee global uniqueness, or apply changes. Return title, short lore, and grounded influences. The player may edit, combine or reject every suggestion.",profile:{name:p.name,identity:p.identity,roles:p.roles,interests:p.interests,skills:p.skills,values:p.values,aspiration:p.aspiration,symbols:p.symbols,currentArchetype:p.archetype},recordThemes:includeHistory?learn(s).tags.slice(0,12).map(x=>x.label):[],responseFormat:'Return JSON only: {"proposals":[{"title":"original title","lore":"brief lore","influences":["player input"]}]}'};
  }
  function parseArchetypeResponse(raw){const parsed=JSON.parse(clean(raw,30000).replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,""));const list=Array.isArray(parsed)?parsed:parsed?.proposals;if(!Array.isArray(list)||!list.length||list.length>6)throw new Error("Use JSON containing one to six proposals");return list.map(p=>({title:required(p.title,120),lore:clean(p.lore,3000),influences:array(p.influences??[],12).map(x=>required(x,120)),source:"player-imported proposal"}));}
  function addForm(s,v){return validate({...s,forms:[...s.forms,form({...v,id:uid(),createdAt:now()})]});}

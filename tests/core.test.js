@@ -1,5 +1,5 @@
 const test=require('node:test');const assert=require('node:assert/strict');require('../core.js');const C=globalThis.CodexCore;
-test('starts with no assumptions or starter content',()=>{assert.deepEqual(C.empty(),{version:4,profile:{name:'',archetype:'',identity:'',interests:'',skills:'',values:'',aspiration:'',symbols:'',signatureLore:'',awakened:false},quests:[],entries:[],journeys:[],forms:[],activeFormId:null,archetypeHistory:[]});assert.notEqual(C.KEY,C.LEGACY_KEY);});
+test('starts with no assumptions or starter content',()=>{assert.deepEqual(C.empty(),{version:4,profile:{name:'',archetype:'',identity:'',roles:'',checkupIndex:0,interests:'',skills:'',values:'',aspiration:'',symbols:'',signatureLore:'',awakened:false},quests:[],entries:[],journeys:[],forms:[],activeFormId:null,archetypeHistory:[]});assert.notEqual(C.KEY,C.LEGACY_KEY);});
 test('accepts custom player content, awards XP once, and supports undo',()=>{let s=C.adoptArchetype(C.setProfile(C.empty(),{name:'Test',identity:'Original intent'}),{title:'Invented archetype',lore:'Original lore'});s=C.addQuest(s,{title:'Create',objective:'Make something',xp:35});const id=s.quests[0].id;s=C.setCompletion(s,id,true);s=C.setCompletion(s,id,true);assert.equal(C.stats(s).xp,35);s=C.setCompletion(s,id,false);assert.equal(C.stats(s).xp,0);assert.equal(s.profile.archetype,'Invented archetype');});
 test('validates portable records, links and tags; removes dangling links',()=>{let s=C.addQuest(C.empty(),{title:'Quest',objective:'',xp:0});const id=s.quests[0].id;s=C.addEntry(s,{title:'New discovery',kind:'Custom record type',body:'Content',tags:['design','design'],links:[id]});assert.deepEqual(s.entries[0].tags,['design']);assert.deepEqual(C.validate(JSON.parse(JSON.stringify(s))),s);assert.throws(()=>C.addEntry(s,{title:'Invalid',kind:'',body:'',tags:[],links:['missing']}));s=C.remove(s,id);assert.deepEqual(s.entries[0].links,[]);});
 test('does not interpret a Genesis backup as a shell backup',()=>{assert.throws(()=>C.validate({version:1,profile:{},quests:[],entries:[]}));});
@@ -13,3 +13,22 @@ test('form prerequisites, transformation, undo and shared XP remain consistent',
 test('v3 profile and journeys migrate while former signature is preserved',()=>{const old={version:3,profile:{name:'Earlier',archetype:'My old title',identity:'My story'},quests:[],entries:[],journeys:[{id:'j',title:'My journey',purpose:'',createdAt:'2026-01-01T00:00:00Z',milestones:[]}]};let s=C.validate(old);assert.equal(s.profile.archetype,'My old title');assert.equal(s.journeys[0].title,'My journey');assert.deepEqual(s.forms,[]);assert.equal(s.profile.awakened,false);});
 
 test('imported AI suggestions are validated and never mutate the player',()=>{const s=C.empty();const opts=C.parseArchetypeResponse('{"proposals":[{"title":"Original","lore":"Sample","influences":["interest"]}]}');assert.equal(opts[0].title,'Original');assert.equal(s.profile.archetype,'');assert.throws(()=>C.parseArchetypeResponse('{"proposals":[{"title":""}]}'));assert.match(C.proposalRequest(s).responseFormat,/proposals/);});
+
+test('guided answers are optional, role aware, and resume from the saved question',()=>{
+ let s=C.setProfile(C.empty(),{name:'Alias',roles:'Teacher, Writer',checkupIndex:2});
+ assert.deepEqual(C.validate(JSON.parse(JSON.stringify(s))),s);
+ assert.equal(s.profile.checkupIndex,2);assert.equal(s.profile.interests,'');
+ assert.match(C.suggestArchetypes(s)[0].title,/Teacher/);
+ assert.equal(C.proposalRequest(s).profile.roles,'Teacher, Writer');
+ assert.equal(s.profile.archetype,'');
+ s=C.adoptArchetype(s,{title:'Chosen title',lore:'Chosen lore'});
+ s=C.setProfile(s,{roles:'Maker',checkupIndex:8});
+ assert.equal(s.profile.archetype,'Chosen title');assert.equal(s.profile.signatureLore,'Chosen lore');
+ assert.equal(s.profile.checkupIndex,8);assert.equal(C.setProfile(s,{checkupIndex:99}).profile.checkupIndex,8);
+});
+test('older v4 saves retain their profile and gain empty guided checkup fields',()=>{
+ const old=C.adoptArchetype(C.setProfile(C.empty(),{name:'Existing',identity:'Original notes'}),{title:'Original title',lore:'Original lore'});
+ delete old.profile.roles;delete old.profile.checkupIndex;
+ const s=C.validate(old);assert.equal(s.profile.roles,'');assert.equal(s.profile.checkupIndex,0);
+ assert.equal(s.profile.identity,'Original notes');assert.equal(s.profile.archetype,'Original title');assert.equal(s.profile.awakened,true);
+});
