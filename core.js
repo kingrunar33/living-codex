@@ -28,7 +28,28 @@ function createCore(){
  function addEntry(s,v){const e=entry({...v,id:uid(),createdAt:now()});return validate({...s,entries:[...s.entries,e]})}
  function remove(s,id){return {...s,quests:s.quests.filter(x=>x.id!==id),entries:s.entries.filter(x=>x.id!==id).map(e=>({...e,links:e.links.filter(x=>x!==id)}))}}
  function stats(s){const completed=s.quests.filter(q=>q.completedAt);return {xp:completed.reduce((n,q)=>n+q.xp,0),completed:completed.length,active:s.quests.length-completed.length,entries:s.entries.length};}
- return {VERSION,KEY,LEGACY_KEY,empty,validate,setProfile,addQuest,setCompletion,addEntry,remove,stats};
+
+ // Derived only from the player's records; this is not AI or a trained model.
+ function learn(s){
+  const normal=v=>v.trim().toLocaleLowerCase();
+  const types=new Map(),tagCounts=new Map();
+  const count=(m,val)=>{const k=normal(val);if(!k)return;const item=m.get(k);if(item)item.count++;else m.set(k,{label:val,count:1});};
+  for(const e of s.entries){count(types,e.kind);const seen=new Set();for(const tag of e.tags){const k=normal(tag);if(!seen.has(k)){seen.add(k);count(tagCounts,tag);}}}
+  const ordered=m=>[...m.values()].sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label));
+  const recent=s.entries.slice(-100).reverse().map(e=>({e,t:new Set(e.tags.map(normal)),linked:new Set(e.links)}));
+  const suggestions=[];
+  for(let i=0;i<recent.length;i++){const a=recent[i];if(a.linked.size>=100)continue;for(let j=i+1;j<recent.length;j++){const b=recent[j];if(a.linked.has(b.e.id)||b.linked.has(a.e.id))continue;const shared=[...a.t].filter(t=>b.t.has(t));if(shared.length)suggestions.push({from:a.e.id,to:b.e.id,fromTitle:a.e.title,toTitle:b.e.title,shared:shared.map(t=>tagCounts.get(t).label)});}}
+  suggestions.sort((a,b)=>b.shared.length-a.shared.length);
+  return {types:ordered(types),tags:ordered(tagCounts),suggestions:suggestions.slice(0,5)};
+ }
+ function connect(s,from,to){
+  const a=s.entries.find(e=>e.id===from),b=s.entries.find(e=>e.id===to);
+  if(!a||!b||from===to)throw new Error("Select two different Codex records");
+  if(a.links.includes(to)||b.links.includes(from))return s;
+  if(a.links.length>=100)throw new Error("This record has reached its link limit");
+  return validate({...s,entries:s.entries.map(e=>e.id===from?{...e,links:[...e.links,to]}:e)});
+ }
+ return {VERSION,KEY,LEGACY_KEY,empty,validate,setProfile,addQuest,setCompletion,addEntry,remove,stats,learn,connect};
 }
 root.CodexCore=createCore();
 })(typeof globalThis !== "undefined" ? globalThis : window);
